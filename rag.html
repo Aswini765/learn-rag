@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RAG Learning Simulator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+}
+
+header {
+    background: linear-gradient(135deg, #172554, #4338ca);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 10px;
+    font-size: 36px;
+}
+
+header p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.07);
+}
+
+h2 {
+    margin-top: 0;
+}
+
+textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 16px;
+    resize: vertical;
+}
+
+button {
+    background: #4338ca;
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+button:hover {
+    background: #3730a3;
+}
+
+.pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.step {
+    background: white;
+    border-left: 5px solid #4338ca;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    opacity: 0.35;
+    transform: translateY(5px);
+    transition: all 0.4s ease;
+}
+
+.step.active {
+    opacity: 1;
+    transform: translateY(0);
+    border-left-color: #16a34a;
+}
+
+.step-title {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.step-description {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.arrow {
+    text-align: center;
+    font-size: 24px;
+    color: #94a3b8;
+}
+
+.chunk {
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+.chunk.best {
+    background: #ecfdf5;
+    border-color: #86efac;
+}
+
+.badge {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.explanation {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.final-answer {
+    background: #ecfdf5;
+    border: 2px solid #22c55e;
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 18px;
+}
+
+.flow-summary {
+    text-align: center;
+    font-weight: bold;
+    padding: 20px;
+    color: #4338ca;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🧠 RAG Learning Simulator</h1>
+    <p>Understand how Retrieval-Augmented Generation works step by step</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>💬 Ask a Question</h2>
+
+        <p>Try this example:</p>
+
+        <textarea id="query">When is my Marketing exam?</textarea>
+
+        <button onclick="runRAG()">▶ Run RAG Simulation</button>
+        <button onclick="resetSimulation()">Reset</button>
+    </div>
+
+
+    <div class="flow-summary">
+        Ask → Search → Find → Rank → Select → Give to LLM → Answer
+    </div>
+
+
+    <div class="pipeline">
+
+        <div class="step" id="step1">
+            <div class="step-title">1️⃣ User Query</div>
+            <div class="step-description">
+                The user asks a question.
+            </div>
+            <div id="userQuery"></div>
+        </div>
+
+        <div class="arrow">↓</div>
+
+
+        <div class="step" id="step2">
+            <div class="step-title">2️⃣ Semantic Search + Keyword Search</div>
+
+            <div class="step-description">
+                Semantic Search looks for similar meaning.
+                Keyword Search looks for exact words.
+            </div>
+
+            <p>
+                🔎 Searching the knowledge base...
+            </p>
+
+            <p>
+                <strong>Semantic Search:</strong>
+                Understanding the meaning of "Marketing exam".
+            </p>
+
+            <p>
+                <strong>Keyword Search:</strong>
+                Looking for exact words like "Marketing" and "Exam".
+            </p>
+        </div>
+
+        <div class="arrow">↓</div>
+
+
+        <div class="step" id="step3">
+
+            <div class="step-title">3️⃣ Candidate Chunks</div>
+
+            <div class="step-description">
+                The system finds several pieces of information that might be relevant.
+            </div>
+
+            <div class="chunk">
+                📄 Chunk 1: Marketing course syllabus and learning objectives.
+            </div>
+
+            <div class="chunk">
+                📄 Chunk 2: Marketing Exam — 25 July at 10:00 AM.
+            </div>
+
+            <div class="chunk">
+                📄 Chunk 3: Marketing assignment submission deadline — 20 July.
+            </div>
+
+            <div class="chunk">
+                📄 Chunk 4: Finance Exam — 27 July.
+            </div>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+
+        <div class="step" id="step4">
+
+            <div class="step-title">4️⃣ Re-ranking</div>
+
+            <div class="step-description">
+                The system checks the candidate chunks again and puts the most relevant information first.
+            </div>
+
+            <p>Re-ranked results:</p>
+
+            <div class="chunk best">
+                🥇 Marketing Exam — 25 July at 10:00 AM.
+            </div>
+
+            <div class="chunk">
+                🥈 Marketing course syllabus.
+            </div>
+
+            <div class="chunk">
+                🥉 Marketing assignment deadline — 20 July.
+            </div>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+
+        <div class="step" id="step5">
+
+            <div class="step-title">5️⃣ Best Relevant Chunk</div>
+
+            <div class="step-description">
+                The most useful information is selected.
+            </div>
+
+            <div class="chunk best">
+
+                <span class="badge">Selected Context</span>
+
+                <br>
+
+                Marketing Exam — 25 July at 10:00 AM.
+
+            </div>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+
+        <div class="step" id="step6">
+
+            <div class="step-title">6️⃣ Prompt + Context (Augmentation)</div>
+
+            <div class="step-description">
+                The user's question and the selected information are combined and sent to the LLM.
+            </div>
+
+            <div class="chunk">
+
+                <strong>Instruction:</strong><br>
+                Answer the user's question using the provided context.
+
+                <br><br>
+
+                <strong>User Question:</strong><br>
+                <span id="promptQuery"></span>
+
+                <br><br>
+
+                <strong>Context:</strong><br>
+                Marketing Exam — 25 July at 10:00 AM.
+
+            </div>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+
+        <div class="step" id="step7">
+
+            <div class="step-title">7️⃣ LLM</div>
+
+            <div class="step-description">
+                The Large Language Model reads the question and relevant context.
+            </div>
+
+            <p>
+                🤖 LLM is generating a response based on the provided information...
+            </p>
+
+        </div>
+
+        <div class="arrow">↓</div>
+
+
+        <div class="step" id="step8">
+
+            <div class="step-title">8️⃣ Final Answer</div>
+
+            <div class="final-answer">
+
+                🎓 Your Marketing exam is scheduled for
+                <strong>25 July at 10:00 AM.</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="explanation">
+
+        <h2>💡 What just happened?</h2>
+
+        <p>
+            <strong>Retrieval:</strong>
+            The system searched the knowledge base and found information related to your question.
+        </p>
+
+        <p>
+            <strong>Augmentation:</strong>
+            The relevant information was added to your question as context.
+        </p>
+
+        <p>
+            <strong>Generation:</strong>
+            The LLM used the question and retrieved context to generate the final answer.
+        </p>
+
+        <p>
+            <strong>Easy way to remember:</strong>
+        </p>
+
+        <h3>
+            RAG = Find → Give → Generate
+        </h3>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function runRAG() {
+
+    const query = document.getElementById("query").value;
+
+    if (!query.trim()) {
+        alert("Please enter a question.");
+        return;
+    }
+
+    document.getElementById("userQuery").innerHTML =
+        "<div class='chunk'>" + escapeHTML(query) + "</div>";
+
+    document.getElementById("promptQuery").textContent = query;
+
+    const steps = document.querySelectorAll(".step");
+
+    steps.forEach(step => {
+        step.classList.remove("active");
+    });
+
+    steps.forEach((step, index) => {
+
+        setTimeout(() => {
+
+            step.classList.add("active");
+
+            step.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }, index * 900);
+
+    });
+
+}
+
+
+function resetSimulation() {
+
+    const steps = document.querySelectorAll(".step");
+
+    steps.forEach(step => {
+        step.classList.remove("active");
+    });
+
+    document.getElementById("userQuery").innerHTML = "";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+function escapeHTML(text) {
+
+    const div = document.createElement("div");
+
+    div.textContent = text;
+
+    return div.innerHTML;
+
+}
+
+</script>
+
+</body>
+</html>
