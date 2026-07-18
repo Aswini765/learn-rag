@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aswini Bandaru | Resume</title>
+<style>
+  :root{
+    --ink:#17212b; --muted:#667085; --accent:#155e75; --soft:#ecfeff;
+    --line:#d9e2e8; --paper:#ffffff; --bg:#eef2f5;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Inter, "Segoe UI", Arial, sans-serif; line-height:1.55;
+  }
+  .resume{
+    width:min(1000px, calc(100% - 32px)); margin:32px auto; background:var(--paper);
+    display:grid; grid-template-columns:270px 1fr; min-height:1120px;
+    box-shadow:0 18px 50px rgba(15,23,42,.10); border-radius:16px; overflow:hidden;
+  }
+  aside{background:#123746;color:#fff;padding:42px 30px}
+  main{padding:48px 50px}
+  h1{font-size:42px;line-height:1.05;margin:0 0 12px;letter-spacing:-1.2px}
+  .headline{font-size:17px;color:var(--accent);font-weight:650;max-width:650px}
+  .location{color:var(--muted);margin-top:7px}
+  h2{
+    font-size:13px; text-transform:uppercase; letter-spacing:1.8px; margin:34px 0 16px;
+    color:var(--accent); display:flex; align-items:center; gap:12px;
+  }
+  h2:after{content:"";height:1px;background:var(--line);flex:1}
+  aside h2{color:#bcecf2;margin-top:30px}
+  aside h2:after{background:rgba(255,255,255,.2)}
+  p{margin:0 0 12px}
+  .contact{word-break:break-word}
+  .contact a{color:white;text-decoration:none}
+  .chip{display:inline-block;background:rgba(255,255,255,.11);padding:6px 10px;border-radius:999px;margin:0 5px 7px 0;font-size:13px}
+  .lang{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .role{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:8px}
+  .role h3{font-size:20px;margin:0}
+  .role .title{font-weight:650;color:#344054}
+  .date{font-size:14px;color:var(--muted);white-space:nowrap;text-align:right}
+  .place{color:var(--muted);font-size:14px;margin-bottom:14px}
+  ul{margin:8px 0 0;padding-left:20px}
+  li{margin:7px 0}
+  .edu{padding:15px 0;border-bottom:1px solid var(--line)}
+  .edu:last-child{border-bottom:0}
+  .edu strong{font-size:17px}
+  .degree{color:#344054;margin-top:3px}
+  .edu-date{color:var(--muted);font-size:14px;margin-top:4px}
+  .summary{font-size:15.5px;color:#344054}
+  @media(max-width:760px){
+    .resume{grid-template-columns:1fr;margin:0;width:100%;border-radius:0}
+    aside,main{padding:32px 25px}
+    .role{display:block}.date{text-align:left;margin-top:5px}
+    h1{font-size:34px}
+  }
+  @media print{
+    body{background:white}
+    .resume{width:100%;margin:0;box-shadow:none;border-radius:0;min-height:auto}
+    aside{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="resume">
+  <aside>
+    <h2>Contact</h2>
+    <div class="contact">
+      <p><a href="mailto:bandaruaswini.27196@gmail.com">bandaruaswini.27196@gmail.com</a></p>
+      <p><a href="https://www.linkedin.com/in/aswinibandaru">linkedin.com/in/aswinibandaru</a></p>
+    </div>
+
+    <h2>Top Skills</h2>
+    <div>
+      <span class="chip">Presentation Tools</span>
+      <span class="chip">Google Sheets</span>
+      <span class="chip">Tableau</span>
+    </div>
+
+    <h2>Languages</h2>
+    <div class="lang">English</div>
+    <div class="lang">Telugu</div>
+    <div class="lang">Hindi</div>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Aswini Bandaru</h1>
+      <div class="headline">PGDM at MYRA School of Business | Ex-Software Testing Engineer | Interested in Business, Technology &amp; Data Roles</div>
+      <div class="location">India</div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <div class="summary">
+        <p>I’m currently pursuing a PGDM at MYRA School of Business after spending two years working as a Software Testing Engineer at Covalense Global.</p>
+        <p>In my previous role, I worked closely with product owners, developers, and business teams in an Agile setup. My job was to understand business requirements, turn them into clear test cases, and make sure every release met quality standards. Along the way, I learned how important clarity, coordination, and documentation are in delivering good products.</p>
+        <p>At MYRA, I’m now exploring areas like brand management, strategy, operations, digital transformation, and data visualization. Through projects like analyzing marketing challenges for Trin Trin Cycles using design thinking and studying the operations of a paper cup manufacturing unit, I’ve started connecting classroom learning with real business situations.</p>
+        <p>I’m especially interested in roles that combine business, technology, and data — where I can work with different teams, think structurally, and contribute to better decision-making.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="role">
+        <div>
+          <h3>Covalense Global</h3>
+          <div class="title">Software Tester</div>
+        </div>
+        <div class="date">April 2022 – April 2024<br>2 years 1 month</div>
+      </div>
+      <div class="place">Hyderabad, Telangana, India</div>
+      <ul>
+        <li>Understanding the client requirements by studying functional documents.</li>
+        <li>Participation in Sprint Planning, Grooming sessions, Daily stand up call, Sprint Review and Sprint Retrospective.</li>
+        <li>Identification of test scenarios for the user stories.</li>
+        <li>Writing the test cases based on Functional specifications and business requirement documents for provided user stories.</li>
+        <li>Updating test cases to the respective user story in Azure Devops tool.</li>
+        <li>Prepared Test Data used to be loaded in the system for Data Validation and functional testing.</li>
+        <li>Performed Smoke, Functional, Retesting, Regression, Compatibility testing.</li>
+        <li>Execution of SQL queries for validation of data in SQL Database.</li>
+        <li>Performed web services testing using Postman.</li>
+        <li>Daily updating the Test case execution status in Azure Devops tool.</li>
+        <li>Identifying the bugs and Logging, prioritizing bugs in Azure Devops tool.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu">
+        <strong>MYRA School of Business</strong>
+        <div class="degree">Master of Business Administration - MBA, Finance, marketing</div>
+        <div class="edu-date">June 2025 – May 2027</div>
+      </div>
+      <div class="edu">
+        <strong>Jawaharlal Nehru Technological University, Anantapur</strong>
+        <div class="degree">Bachelor of Technology - BTech, Electronics and communication Engineering</div>
+        <div class="edu-date">July 2013 – May 2017</div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
